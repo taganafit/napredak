@@ -5,33 +5,35 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Napredak klijenata</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#16171a">
+<meta name="theme-color" content="#a3277f">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: practical coach's tool, calm and direct
-   IDEA: the client card on a trainer's clipboard — name, measurements, progress line
+/* VOICE: practical coach's tool in the Tagana brand, warm and calm
+   IDEA: the client card on a trainer's clipboard, dressed like taganafit.com
    PICTURE: the selected client's progress chart, large, under change tiles
-   COLOUR and TYPE: rubber-floor black bar, white sheets, weight-plate orange; Barlow Condensed + Barlow
+   COLOUR and TYPE: cream page, magenta actions, teal labels, lime accent; serif headings + clean sans, as on the site
    LAYOUT: client list left, client card right; stacks under 860px */
-:root{color-scheme:light dark;--bg:light-dark(#f2f2f0,#0f1011);--panel:light-dark(#fff,#1a1c1e);--ink:light-dark(#16171a,#f1f1ee);--mute:light-dark(#5f6167,#a3a6ab);--line:light-dark(#e0e0dc,#2c2f33);--bar:#16171a;--acc:#ff5b14;--good:light-dark(#17804f,#3fc486);--bad:light-dark(#c4302b,#ff6b63);--soft:light-dark(#fff1ea,#2a1a12)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fbf8f3;--panel:#fff;--ink:#1e1b24;--mute:#6b6570;--line:#ece4dc;--acc:#a3277f;--accD:#86195f;--teal:#256e5d;--lime:#d6e321;--good:#256e5d;--bad:#c4302b;--soft:#fbe6ee;--pink:#f9dcd6}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
-header{background:var(--bar);color:#fff;padding:16px max(4vw,16px);display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:4px solid var(--acc)}
-header h1{font-size:clamp(28px,4vw,40px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Helvetica Neue",Arial,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+header{background:var(--panel);color:var(--ink);padding:14px max(4vw,16px);display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+header h1{font-size:clamp(26px,3.4vw,36px);position:relative;padding-bottom:8px}
+header h1::after{content:"";position:absolute;left:0;bottom:0;width:48px;height:4px;border-radius:4px;background:var(--lime)}
+.hlogo{display:flex;align-items:center;min-height:44px}.hlogo img{height:54px;width:auto;display:block}
+.wm{font:800 26px/1 Arial,sans-serif;letter-spacing:.02em}.wm b{color:var(--ink)}.wm i{font-style:normal;background:linear-gradient(90deg,#e0218a,#8e3bd6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hsep{width:1px;align-self:stretch;background:var(--line)}
 .sp{flex:1}
-.status{font-size:14px;color:#c9cacd}
-button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.status{font-size:14px;color:var(--teal);font-weight:600}
+button{font:600 15px "Helvetica Neue",Arial,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-button.pri{background:var(--acc);border-color:var(--acc);color:#1a0a02}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}button.pri:hover{background:var(--accD)}button:not(.pri):hover{border-color:var(--acc)}
 button.ghost{background:transparent}
 button.danger{color:var(--bad)}
 button.sm{min-height:40px;padding:0 10px;font-size:14px}
-header button{background:transparent;color:#fff;border-color:#45474c}
+header button{background:transparent}
 .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;padding:20px max(4vw,16px);max-width:1320px;margin:0 auto}
 aside{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;align-self:start}
 .ahead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
@@ -51,19 +53,19 @@ main{display:grid;gap:20px;align-content:start}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:20px 0 4px}
 .tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;border-radius:12px;background:var(--bg);font-weight:400}
 .tile span{font-size:13px;color:var(--mute);font-weight:500}
-.tile b{font:700 28px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}.tile b small{font-size:15px;color:var(--mute)}
+.tile b{font:400 30px/1.1 Georgia,"Times New Roman",serif;white-space:nowrap}.tile b small{font-size:15px;color:var(--mute)}
 .tile em{font-style:normal;font-size:13px;font-weight:600;color:var(--mute)}
 .tile em.good{color:var(--good)}.tile em.bad{color:var(--bad)}
 .tile.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 .ctitle{font-size:24px;margin:18px 0 0}
 .fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.ln{fill:none;stroke:var(--acc);stroke-width:3;stroke-linejoin:round}.ar{fill:var(--acc);opacity:.12}
-.gd{stroke:var(--line)}.tx{fill:var(--mute);font:13px Barlow,sans-serif}.pt{fill:var(--panel);stroke:var(--acc);stroke-width:3}.lv{fill:var(--ink);font:700 16px Barlow,sans-serif}
+.ln{fill:none;stroke:var(--acc);stroke-width:3;stroke-linejoin:round}.ar{fill:var(--acc);opacity:.1}
+.gd{stroke:var(--line)}.tx{fill:var(--mute);font:13px "Helvetica Neue",Arial,system-ui,sans-serif}.pt{fill:var(--panel);stroke:var(--acc);stroke-width:3}.lv{fill:var(--ink);font:700 16px "Helvetica Neue",Arial,system-ui,sans-serif}
 .nodata{border:2px dashed var(--line);border-radius:12px;padding:28px;margin-top:18px;text-align:center;color:var(--mute)}
 h3{font-size:24px;margin-bottom:14px}
 label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
 label small{font-weight:400;color:var(--mute)}
-input,textarea,select{font:16px Barlow,sans-serif;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+input,textarea,select{font:16px "Helvetica Neue",Arial,system-ui,sans-serif;min-height:44px;padding:8px 12px;border:1px solid #e2d8ce;border-radius:12px;background:#fffdfa;color:var(--ink);width:100%}
 textarea{resize:vertical}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:12px}
 .fgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
@@ -102,15 +104,16 @@ td.d{white-space:nowrap}td.act{white-space:nowrap;text-align:right}
 .rctl{background:var(--panel);border-right:1px solid var(--line);padding:20px;overflow:auto;display:flex;flex-direction:column;gap:14px}
 .rctl h3{margin:0}
 .rprev{overflow:auto;padding:28px}
-.rep{background:#fff;color:#16171a;max-width:800px;margin:0 auto;padding:44px 48px;border-radius:6px;box-shadow:0 2px 24px rgb(0 0 0/.14);font:15px/1.5 Barlow,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.rep h1{font-size:40px;margin-top:2px}.rep h2{font-size:24px;margin:30px 0 8px}
-.rep .brand{color:#e2500f;font:700 20px "Barlow Condensed",sans-serif}
+.rep{background:#fff;color:#16171a;max-width:800px;margin:0 auto;padding:44px 48px;border-radius:6px;box-shadow:0 2px 24px rgb(0 0 0/.14);font:15px/1.5 "Helvetica Neue",Arial,system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rep h1{font-size:40px;margin-top:2px;color:#1e1b24}.rep h1 em{color:#a3277f}.rep h2{font-size:24px;margin:30px 0 8px}
+.rep .brand{color:#a3277f;font:700 18px Arial,sans-serif}.rep .rlogo{height:64px;width:auto;display:block;margin-bottom:10px}.rep .rbar{width:48px;height:4px;border-radius:4px;background:#d6e321;margin:12px 0 4px}
+.rep.pdfmode{box-shadow:none;border-radius:0;max-width:none;padding:0;margin:0}
 .rep .rmeta{color:#555;margin-top:8px}.rep .mut{color:#666;font-weight:400}
-.rep .rnote{background:#fff1ea;border-radius:10px;padding:14px 18px;margin-top:18px;white-space:pre-wrap}
+.rep .rnote{background:#fbe6ee;border-radius:10px;padding:14px 18px;margin-top:18px;white-space:pre-wrap}
 .rep .rtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0 14px}
 .rep .rt{border:1px solid #e3e3df;border-radius:10px;padding:10px 12px;break-inside:avoid}
-.rep .rt span{font-size:12px;color:#666;font-weight:600}.rep .rt b{display:block;font:700 26px/1.15 "Barlow Condensed",sans-serif;white-space:nowrap}.rep .rt b small{font-size:14px;color:#666}
-.rep .rt em{font-style:normal;font-size:13px;font-weight:600;color:#666}.rep .good{color:#17804f!important}.rep .bad{color:#c4302b!important}
+.rep .rt span{font-size:12px;color:#666;font-weight:600}.rep .rt b{display:block;font:400 26px/1.15 Georgia,"Times New Roman",serif;white-space:nowrap}.rep .rt b small{font-size:14px;color:#666}
+.rep .rt em{font-style:normal;font-size:13px;font-weight:600;color:#666}.rep .good{color:#256e5d!important}.rep .bad{color:#c4302b!important}
 .rep .rcharts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .rep .rc{border:1px solid #e3e3df;border-radius:10px;padding:10px 12px 4px;break-inside:avoid}
 .rep table{border-collapse:collapse;width:100%;font-size:14px}.rep th,.rep td{padding:8px 6px;border-bottom:1px solid #e3e3df;text-align:left;vertical-align:top}.rep th{font-size:12px;color:#666;white-space:nowrap}.rep tr{break-inside:avoid}
@@ -122,7 +125,7 @@ td.d{white-space:nowrap}td.act{white-space:nowrap;text-align:right}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header><h1>Napredak klijenata</h1><span class="sp"></span><span class="status" id="status">Podaci se čuvaju na ovom računaru</span><button data-act="backup">Sačuvaj rezervnu kopiju</button><button data-act="restore">Učitaj kopiju</button><button data-act="metrics">Podesi mere</button><input type="file" id="restoreFile" accept=".json,application/json" hidden></header>
+<header><div class="hlogo" id="hlogo"></div><span class="hsep"></span><h1>Napredak klijenata</h1><span class="sp"></span><span class="status" id="status">Podaci se čuvaju na ovom računaru</span><button data-act="backup">Sačuvaj rezervnu kopiju</button><button data-act="restore">Učitaj kopiju</button><button data-act="metrics">Podesi mere</button><button data-act="logo">Logo</button><input type="file" id="restoreFile" accept=".json,application/json" hidden></header>
 <div class="wrap">
 <aside>
 <div class="ahead"><h2>Klijenti</h2><span class="muted" id="count"></span></div>
@@ -334,6 +337,10 @@ document.addEventListener('click',ev=>{
   case 'report':openReport();break;
   case 'closeRep':closeRep();break;
   case 'printRep':printRep();break;
+  case 'pdfRep':downloadPdf(b);break;
+  case 'logo':openLogo();break;
+  case 'logoDel':setLogo('');openLogo();toast('Logo uklonjen');break;
+  case 'logoPick':$('#logoFile').click();break;
   case 'backup':backup();break;
   case 'restore':$('#restoreFile').click();break;
   case 'newProg':S.draft={isNew:true,id:mkid('p'),name:'',date:today(),note:'',items:[emptyItem(),emptyItem(),emptyItem()]};openProgram();break;
@@ -373,13 +380,13 @@ function mini(pts){
  const W=320,H=132,L=8,Rr=8,T=24,B=24;let y0=Math.min(...pts.map(p=>p.y)),y1=Math.max(...pts.map(p=>p.y));if(y0===y1){y0-=1;y1+=1}const pd=(y1-y0)*.2;y0-=pd;y1+=pd;
  const t0=pts[0].t,t1=pts[pts.length-1].t;const X=t=>L+(t1===t0?.5:(t-t0)/(t1-t0))*(W-L-Rr),Y=v=>T+(1-(v-y0)/(y1-y0))*(H-T-B);
  const d=pts.map((p,i)=>`${i?'L':'M'}${X(p.t).toFixed(1)},${Y(p.y).toFixed(1)}`).join('');const a=pts[0],z=pts[pts.length-1];
- return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img"><line x1="${L}" x2="${W-Rr}" y1="${H-B}" y2="${H-B}" stroke="#e3e3df"/><path d="${d}" fill="none" stroke="#ff5b14" stroke-width="2.5" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${X(p.t).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="3.5" fill="#fff" stroke="#ff5b14" stroke-width="2"/>`).join('')}<text x="${X(a.t).toFixed(1)}" y="${(Y(a.y)-9).toFixed(1)}" font-size="12" fill="#555">${fL(a.y)}</text><text x="${X(z.t).toFixed(1)}" y="${(Y(z.y)-9).toFixed(1)}" font-size="13" font-weight="700" fill="#16171a" text-anchor="end">${fL(z.y)}</text><text x="${L}" y="${H-6}" font-size="11" fill="#777">${dL(a.d)}</text><text x="${W-Rr}" y="${H-6}" font-size="11" fill="#777" text-anchor="end">${dL(z.d)}</text></svg>`;
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img"><line x1="${L}" x2="${W-Rr}" y1="${H-B}" y2="${H-B}" stroke="#e3e3df"/><path d="${d}" fill="none" stroke="#a3277f" stroke-width="2.5" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${X(p.t).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="3.5" fill="#fff" stroke="#a3277f" stroke-width="2"/>`).join('')}<text x="${X(a.t).toFixed(1)}" y="${(Y(a.y)-9).toFixed(1)}" font-size="12" fill="#555">${fL(a.y)}</text><text x="${X(z.t).toFixed(1)}" y="${(Y(z.y)-9).toFixed(1)}" font-size="13" font-weight="700" fill="#16171a" text-anchor="end">${fL(z.y)}</text><text x="${L}" y="${H-6}" font-size="11" fill="#777">${dL(a.d)}</text><text x="${W-Rr}" y="${H-6}" font-size="11" fill="#777" text-anchor="end">${dL(z.d)}</text></svg>`;
 }
 function openReport(){const c=cur();if(!c)return;R.comment='';R.prog=true;$('#report').hidden=false;document.body.style.overflow='hidden';renderRepCtl();renderRep()}
 function closeRep(){$('#report').hidden=true;document.body.style.overflow=''}
 function renderRepCtl(){
  const c=cur();if(!c)return;const ms=visible().filter(m=>hasData(c,m.key)),hide=c.repHide||[];
- $('#rctl').innerHTML=`<h3>Izveštaj za klijenta</h3><label>Jezik izveštaja<select id="rLang"><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="sr">Srpski</option></select></label><label>Ime ili brend na izveštaju<input id="rBrand" maxlength="40" placeholder="npr. TAGANA Training" value="${esc(R.brand)}"></label>${ms.length||progsOf(c).length?`<div><b style="font-size:14px">Šta ulazi u izveštaj</b>${ms.map(m=>`<label class="mrow"><input type="checkbox" data-rm="${esc(m.key)}" ${hide.includes(m.key)?'':'checked'}><span>${esc(m.name)}</span></label>`).join('')}${progsOf(c).length?`<label class="mrow"><input type="checkbox" id="rProg" ${R.prog?'checked':''}><span>Program vežbi</span></label>`:''}<p class="muted" style="font-size:13px">Izbor mera se pamti za ovog klijenta.</p></div>`:''}<label>Poruka za klijenta <small>(nije obavezno)</small><textarea id="rNote" rows="4" placeholder="npr. Great progress with leg strength! Next month we focus on balance.">${esc(R.comment)}</textarea></label><div class="row" style="margin-top:0"><button class="pri" data-act="printRep">Sačuvaj kao PDF</button><button data-act="closeRep">Zatvori</button></div><p class="muted" style="font-size:14px">U prozoru koji se otvori, kod „Odredište / Destination" izaberi <b>Sačuvaj kao PDF</b> (Save as PDF) i pošalji taj fajl klijentu.</p>`;
+ $('#rctl').innerHTML=`<h3>Izveštaj za klijenta</h3><label>Jezik izveštaja<select id="rLang"><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="sr">Srpski</option></select></label><label>Ime ili brend na izveštaju<input id="rBrand" maxlength="40" placeholder="npr. TAGANA Training" value="${esc(R.brand)}"></label>${ms.length||progsOf(c).length?`<div><b style="font-size:14px">Šta ulazi u izveštaj</b>${ms.map(m=>`<label class="mrow"><input type="checkbox" data-rm="${esc(m.key)}" ${hide.includes(m.key)?'':'checked'}><span>${esc(m.name)}</span></label>`).join('')}${progsOf(c).length?`<label class="mrow"><input type="checkbox" id="rProg" ${R.prog?'checked':''}><span>Program vežbi</span></label>`:''}<p class="muted" style="font-size:13px">Izbor mera se pamti za ovog klijenta.</p></div>`:''}<label>Poruka za klijenta <small>(nije obavezno)</small><textarea id="rNote" rows="4" placeholder="npr. Great progress with leg strength! Next month we focus on balance.">${esc(R.comment)}</textarea></label><div class="row" style="margin-top:0"><button class="pri" data-act="pdfRep" id="pdfBtn">Preuzmi PDF</button><button data-act="printRep">Štampaj</button><button data-act="closeRep">Zatvori</button></div><p class="muted" style="font-size:14px">„Preuzmi PDF" odmah snima PDF u folder Preuzimanja (Downloads). Taj fajl pošalji klijentu.</p>`;
  $('#rLang').value=R.lang;
 }
 function renderRep(){
@@ -392,9 +399,63 @@ function renderRep(){
  const p=progsOf(c)[0];
  const prog=R.prog&&p?`<h2>${Lg.prog}</h2><p class="mut">${esc(p.name||'')} · ${Lg.from} ${dL(p.date)}</p><table><thead><tr><th>${Lg.ex}</th><th>${Lg.sets}</th><th>${Lg.reps}</th><th>${Lg.load}</th><th>${Lg.note}</th></tr></thead><tbody>${(p.items||[]).map(i=>`<tr><td><b>${esc(i.ex)}</b></td><td>${esc(i.sets)}</td><td>${esc(i.reps)}</td><td>${esc(i.load)}</td><td>${esc(i.note)}</td></tr>`).join('')}</tbody></table>${p.note?`<p style="margin-top:10px">${esc(p.note)}</p>`:''}`:'';
  const f0=e[0],f1=e[e.length-1];
- $('#rep').innerHTML=`${R.brand?`<div class="brand">${esc(R.brand)}</div>`:''}<h1>${Lg.title}</h1><p class="rmeta"><b style="color:#16171a">${esc(c.name)}</b>${f0?` · ${Lg.period}: ${dL(f0.date)} – ${dL(f1.date)}`:''} · ${Lg.date}: ${dL(today())}</p>${c.goal?`<p style="margin-top:6px"><b>${Lg.goal}:</b> ${esc(c.goal)}</p>`:''}${R.comment?`<div class="rnote"><b>${Lg.tnote}</b>\n${esc(R.comment)}</div>`:''}${tiles?`<div class="rtiles">${tiles}</div>`:''}${charts?`<div class="rcharts">${charts}</div>`:''}${prog}`;
+ $('#rep').innerHTML=`${LOGO?`<img class="rlogo" src="${LOGO}" alt="">`:''}${R.brand?`<div class="brand">${esc(R.brand)}</div>`:''}<h1>${Lg.title}</h1><div class="rbar"></div><p class="rmeta"><b style="color:#1e1b24">${esc(c.name)}</b>${f0?` · ${Lg.period}: ${dL(f0.date)} – ${dL(f1.date)}`:''} · ${Lg.date}: ${dL(today())}</p>${c.goal?`<p style="margin-top:6px"><b>${Lg.goal}:</b> ${esc(c.goal)}</p>`:''}${R.comment?`<div class="rnote"><b>${Lg.tnote}</b>\n${esc(R.comment)}</div>`:''}${tiles?`<div class="rtiles">${tiles}</div>`:''}${charts?`<div class="rcharts">${charts}</div>`:''}${prog}`;
 }
 function printRep(){const c=cur();if(!c)return;const old=document.title;document.title=RT[R.lang]+' - '+c.name+' - '+today();const back=()=>{document.title=old;removeEventListener('afterprint',back)};addEventListener('afterprint',back);try{window.print()}catch(e){back();toast('Štampanje nije dostupno u ovom pregledaču')}}
+
+const LK='napredak_logo_v1';let LOGO='';
+try{LOGO=localStorage.getItem(LK)||''}catch(e){}
+if(!/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(LOGO))LOGO='';
+function renderLogo(){const h=$('#hlogo');h.innerHTML=LOGO?`<img src="${LOGO}" alt="Tagana">`:'<span class="wm"><b>TAG</b><i>ANA</i></span>'}
+function setLogo(d){LOGO=d;try{d?localStorage.setItem(LK,d):localStorage.removeItem(LK)}catch(e){toast('Logo je prevelik za čuvanje')}renderLogo();if(!$('#report').hidden)renderRep()}
+function openLogo(){openModal(`<h3>Logo</h3><p class="muted">Ubaci svoj logo (PNG ili JPG) i pojaviće se gore u aplikaciji i na vrhu svakog PDF izveštaja.</p><div style="margin:16px 0;padding:16px;border:1px dashed var(--line);border-radius:12px;text-align:center">${LOGO?`<img src="${LOGO}" alt="" style="max-height:120px;max-width:100%">`:'<span class="muted">Još nema loga</span>'}</div><div class="row"><button class="pri" type="button" data-act="logoPick">${LOGO?'Zameni logo':'Izaberi logo'}</button>${LOGO?'<button type="button" class="ghost danger" data-act="logoDel">Ukloni</button>':''}<button type="button" data-act="close">Gotovo</button></div><input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp" hidden>`)}
+document.addEventListener('change',ev=>{if(ev.target.id!=='logoFile')return;const f=ev.target.files[0];if(!f)return;const im=new Image();const u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,600/Math.max(im.width,im.height));const cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);setLogo(cv.toDataURL('image/png'));openLogo();toast('Logo sačuvan')};im.onerror=()=>{URL.revokeObjectURL(u);toast('Ovaj fajl nije slika')};im.src=u});
+renderLogo();
+
+function makePdf(pages){
+ const enc=new TextEncoder(),parts=[],offs=[];let len=0;
+ const push=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length};
+ const obj=(id,fn)=>{offs[id]=len;push(id+' 0 obj\n');fn();push('\nendobj\n')};
+ const PW=595.28,PH=841.89,n=pages.length,total=3+n*3;
+ push('%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n');
+ obj(1,()=>push('<< /Type /Catalog /Pages 2 0 R >>'));
+ obj(2,()=>push(`<< /Type /Pages /Kids [${pages.map((_,i)=>(3+i*3)+' 0 R').join(' ')}] /Count ${n} >>`));
+ pages.forEach((p,i)=>{const pid=3+i*3,cid=pid+1,iid=pid+2,cs=`q ${PW} 0 0 ${PH} 0 0 cm /Im${i} Do Q`;
+  obj(pid,()=>push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im${i} ${iid} 0 R >> >> /Contents ${cid} 0 R >>`));
+  obj(cid,()=>push(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`));
+  obj(iid,()=>{push(`<< /Type /XObject /Subtype /Image /Width ${p.w} /Height ${p.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.jpg.length} >>\nstream\n`);push(p.jpg);push('\nendstream')})});
+ const xr=len;let x=`xref\n0 ${total}\n0000000000 65535 f \n`;for(let i=1;i<total;i++)x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+ push(x+`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);
+ return new Blob(parts,{type:'application/pdf'});
+}
+async function downloadPdf(btn){
+ const c=cur();if(!c)return;const old=btn.textContent;btn.disabled=true;btn.textContent='Pravim PDF…';
+ const W=714,M=40,PGW=W+2*M,PGH=Math.round(PGW*297/210),CH=PGH-2*M,S=2.4;
+ const host=document.createElement('div');host.style.cssText=`position:fixed;left:-20000px;top:0;width:${W}px;background:#fff`;
+ const clone=$('#rep').cloneNode(true);clone.removeAttribute('id');clone.classList.add('pdfmode');host.appendChild(clone);document.body.appendChild(host);
+ try{
+  await Promise.all([...clone.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
+  const t0=clone.getBoundingClientRect().top,H=Math.ceil(clone.getBoundingClientRect().height);
+  const blocks=[...clone.querySelectorAll('.rt,.rc,tr,h1,h2,.rnote,p,img,.brand')].map(el=>{const r=el.getBoundingClientRect();return[r.top-t0-4,r.bottom-t0+4]});
+  const heads=[...clone.querySelectorAll('h2')].map(el=>{const r=el.getBoundingClientRect();return r.top-t0-4});
+  const css=[...document.styleSheets].map(sh=>{try{return[...sh.cssRules].filter(r=>!(r instanceof CSSMediaRule)).map(r=>r.cssText).join('\n')}catch(e){return''}}).join('\n');
+  const xhtml=new XMLSerializer().serializeToString(clone);
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><foreignObject x="0" y="0" width="${W}" height="${H}"><div xmlns="http://www.w3.org/1999/xhtml" style="width:${W}px;background:#fff"><style><![CDATA[${css.replace(/]]>/g,'')}]]></style>${xhtml}</div></foreignObject></svg>`;
+  const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode();
+  const big=document.createElement('canvas');big.width=Math.ceil(W*S);big.height=Math.ceil(H*S);const g=big.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,big.width,big.height);g.scale(S,S);g.drawImage(img,0,0);
+  const pages=[];let start=0;
+  while(start<H-2){let end=Math.min(start+CH,H);if(end<H){let cut=end,moved=true;while(moved){moved=false;for(const[a,b]of blocks){if(a<cut&&b>cut&&a>start+120){cut=a;moved=true}}}for(const h of heads){if(h<cut&&cut-h<160&&h>start+120)cut=h}end=cut}
+   const pc=document.createElement('canvas');pc.width=Math.round(PGW*S);pc.height=Math.round(PGH*S);const q=pc.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,pc.width,pc.height);
+   q.drawImage(big,0,Math.round(start*S),Math.round(W*S),Math.round((end-start)*S),Math.round(M*S),Math.round(M*S),Math.round(W*S),Math.round((end-start)*S));
+   const bin=atob(pc.toDataURL('image/jpeg',0.92).split(',')[1]),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+   pages.push({jpg:u8,w:pc.width,h:pc.height});start=end}
+  const blob=makePdf(pages);const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=(RT[R.lang]+' - '+c.name+' - '+today()).replace(/[\\/:*?"<>|]+/g,'')+'.pdf';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
+  toast('PDF je preuzet (folder Preuzimanja)');
+ }catch(e){toast('PDF nije uspeo — probaj dugme „Štampaj" → Sačuvaj kao PDF')}
+ finally{host.remove();btn.disabled=false;btn.textContent=old}
+}
+
 $('#rctl').addEventListener('input',ev=>{const t=ev.target;if(t.id==='rBrand'){R.brand=t.value.trim();saveR()}else if(t.id==='rNote')R.comment=t.value.trim();else return;renderRep()});
 $('#rctl').addEventListener('change',ev=>{const t=ev.target,c=cur();if(!c)return;
  if(t.id==='rLang'){R.lang=TR[t.value]?t.value:'en';saveR()}
